@@ -14,6 +14,17 @@
                 <!-- よくわからないが、下記リンクは書いた順と表示順が逆 -->
                 <a href="{% url 'post_new' %}" class="top-menu"><span class="glyphicon glyphicon-plus"></span></a>
                 <a href="{% url 'post_draft_list' %}" class="top-menu"><span class="glyphicon glyphicon-edit"></span></a>
+            <!--    <p id="logout" class="top-menu">Hello {{ user.username }} <small><a href="{% url 'logout' %}">(Log out)</a></small></p> -->
+                <p id="logout" class="top-menu">Hello {{ user.username }}</p> <form action='{% url "logout" %}' method='post' name='logout'>
+                {% csrf_token %}<button type="submit">Logout</button></form>
+        <!--        <p id="logout" class="top-menu">Hello {{ user.username }} <small>(
+                    <form method="POST">  {% csrf_token %}
+                        <button type="submit" class="btn btn-link" style="padding:0; border:none; background:none;">
+                            Log out </button>
+                    </small></form></p>
+                -->
+            {% else %}
+                <a href="{% url 'login' %}" class="top-menu"><span class="glyphicon glyphicon-lock"></span></a>
             {% endif %}
             <h1><a href="/">Django Girls Blog</a></h1>
         </div>
